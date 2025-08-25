@@ -1,4 +1,6 @@
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
 import org.testng.Assert;
@@ -50,6 +52,27 @@ public class TesteDeBaza {
         driver.navigate().forward();
         Assert.assertTrue(driver.getCurrentUrl().contains("wikipedia.org"), "Navigarea inainte la Wikipedia a esuat!");
     }
+
+    @Test
+    public void testInteractionsAndValidations() {
+        driver.get("https://the-internet.herokuapp.com/checkboxes");
+
+        // Gasim cele doua checkbox-uri
+        WebElement checkbox1 = driver.findElement(By.xpath("//form[@id='checkboxes']/input[1]"));
+        WebElement checkbox2 = driver.findElement(By.xpath("//form[@id='checkboxes']/input[2]"));
+
+        // Validam starea initiala
+        Assert.assertFalse(checkbox1.isSelected(), "Checkbox 1 nu ar trebui sa fie selectat initial!");
+        Assert.assertTrue(checkbox2.isSelected(), "Checkbox 2 ar trebui sa fie selectat initial!");
+
+        // Interacționăm
+        System.out.println("Bifam primul checkbox...");
+        checkbox1.click();
+
+        // Validam noua stare
+        Assert.assertTrue(checkbox1.isSelected(), "Checkbox 1 ar trebui sa fie acum selectat!");
+    }
+
 
     @AfterMethod
     public void tearDown() {
