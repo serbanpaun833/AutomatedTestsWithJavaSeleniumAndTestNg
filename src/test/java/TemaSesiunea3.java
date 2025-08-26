@@ -38,11 +38,11 @@ public class TemaSesiunea3 {
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@id=\"sports\"]"))).click();
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@id=\"currentAddress\"]"))).sendKeys("Amurgului 8A");
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@id=\"studentForm\"]/div[11]/button"))).click();
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("example-modal-sizes-title-lg")));
+//        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("example-modal-sizes-title-lg")));
 //        WebElement popup = driver.findElement(By.id("example-modal-sizes-title-lg"));
         Alert alert = driver.switchTo().alert();
         Assert.assertEquals(alert.getText(), "Form submitted! Check the console for the data.");
-        alert.accept();
+        alert.dismiss();
     }
 
     @AfterMethod
